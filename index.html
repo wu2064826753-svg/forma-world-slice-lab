@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FORMA 构界 AI — World Slice 材质徽章实验室</title>
+  <meta name="theme-color" content="#F4F3EF">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23FF4D1C' d='M2 8 16 1l14 7-14 7zm0 9V11l14 7 14-7v6l-14 7zm0 3 14 7v5L2 25z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <script type="importmap">
+  {"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}
+  </script>
+  <script defer src="app.js"></script>
+</head>
+<body id="top">
+  <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="brand" viewBox="0 0 36 36"><path fill="currentColor" stroke="none" d="M2 9 18 1l16 8-16 8zm0 3 16 8 16-8v7l-16 8L2 19zm0 10 16 8v6L2 28z"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 5v6h6M4 10a8.2 8.2 0 1 1 .5 6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="clay" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 12a6 6 0 0 1 6-6"/></symbol>
+    <symbol id="wire" viewBox="0 0 24 24"><path d="m12 2 9 6-3 11-11 2-5-10zm0 0L7 21 21 8 2 11l16 8z"/></symbol>
+    <symbol id="explode" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zm-10 10 10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="M3 7h6m4 0h8M3 17h11m4 0h3"/><circle cx="11" cy="7" r="2.3"/><circle cx="16" cy="17" r="2.3"/></symbol>
+    <symbol id="drag" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+    <symbol id="agent" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M8 5h8a3.5 3.5 0 0 1 0 7H8a3.5 3.5 0 0 0 0 7h8"/></symbol>
+  </svg>
+  <header>
+    <nav class="wrap">
+      <a class="identity" href="#top"><svg><use href="#brand"/></svg>FORMA <b>构界 AI</b></a>
+      <span class="version mono"><i></i>1.0 PUBLIC BETA</span>
+      <a class="navlink current" href="#lab">造物实验室</a>
+      <a class="navlink" href="#architecture">Agent 架构 <span>↘</span></a>
+      <span class="proposal mono">CONCEPT PROPOSAL · 2026</span>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <h1>Craft Worlds, Not Rolls<span>.</span></h1>
+      <p>告别抽卡，驯服灵感</p>
+      <div class="serial mono"><div></div>FMA—WS <span>/</span> VOL. 01</div>
+    </div>
+    <div class="lab" id="lab">
+      <form class="console" id="generator" autocomplete="off">
+        <div class="eyebrow mono"><span><i></i> WORLD SLICE</span><span>3D MATERIAL BADGE LAB</span></div>
+        <h2>3 词生成专属 3D 材质徽章</h2>
+        <div class="inputs" role="group" aria-label="环境、结构与材质">
+          <label><span>01</span><input aria-label="环境" placeholder="环境" maxlength="16" required value="沙漠"></label>
+          <label><span>02</span><input aria-label="结构" placeholder="结构" maxlength="16" required value="观测站"></label>
+          <label><span>03</span><input aria-label="材质" placeholder="材质" maxlength="16" required value="陶土"></label>
+        </div>
+        <div id="presets" role="group" class="commands" aria-label="精选预设">
+          <button type="button" aria-pressed="true">沙漠 · 观测站 · 陶土</button>
+          <button type="button">极光 · 晶格 · 磨砂玻璃</button>
+          <button type="button">轨道 · 信号塔 · 信号橙</button>
+          <button type="button">深海 · 潜舱 · 拉丝铝</button>
+        </div>
+        <button type="submit" id="generate" disabled><svg><use href="#lock"/></svg><span>锁定 Style DNA 并生成</span><svg><use href="#arrow"/></svg></button>
+      </form>
+      <div class="console details">
+        <section id="pipeline">
+          <h3><svg><use href="#agent"/></svg>AI Agent Pipeline <small class="mono" id="progress" aria-live="polite">STANDBY</small></h3>
+          <ol>
+            <li>Intent Parser</li><li>Style DNA Lock</li><li>Procedural 3D Synthesis</li><li>Visual Critic <span id="critic"></span></li>
+          </ol>
+        </section>
+        <section id="dna">
+          <h3><svg><use href="#cube"/></svg>Style DNA <small class="mono"><svg><use href="#lock"/></svg><span id="locked">PENDING</span></small></h3>
+          <div id="palette" class="mono"></div>
+          <div id="materials"></div>
+          <div id="stats" class="mono"><span id="seed">SEED_----</span><span id="tris">— TRIS</span><span>Match <b id="match">—</b></span></div>
+        </section>
+        <section>
+          <h3><svg><use href="#edit"/></svg>局部微调 <em>In-Context Edit</em></h3>
+          <div id="edits" class="commands">
+            <button>顶部切换磨砂亚克力</button><button>强化信号橙机械开关</button>
+            <button>切换拉丝阳极氧化铝</button><button>切换暖陶土雕塑感</button>
+          </div>
+        </section>
+      </div>
+      <section class="stage" aria-label="World Slice 交互预览">
+        <div id="view"></div>
+        <div id="callouts" class="callouts" aria-hidden="true"></div>
+        <div class="toolbar">
+          <div id="modes" role="group" aria-label="渲染模式">
+            <button aria-pressed="true" title="PBR 棚拍" aria-label="PBR 棚拍"><svg><use href="#cube"/></svg>PBR <span>棚拍</span></button>
+            <button aria-pressed="false" title="Clay 白模" aria-label="Clay 白模"><svg><use href="#clay"/></svg>Clay <span>白模</span></button>
+            <button aria-pressed="false" title="Wireframe 线框" aria-label="Wireframe 线框"><svg><use href="#wire"/></svg>Wireframe <span>线框</span></button>
+            <button aria-pressed="false" title="Exploded 爆炸分解" aria-label="Exploded 爆炸分解"><svg><use href="#explode"/></svg>Exploded <span>爆炸分解</span></button>
+          </div>
+          <div class="actions">
+            <button id="reset" title="重置视角" aria-label="重置视角"><svg><use href="#reset-icon"/></svg></button>
+            <button id="export" title="导出高清分享海报 (PNG)" aria-label="导出高清分享海报 (PNG)"><svg><use href="#download"/></svg><span>导出海报</span></button>
+          </div>
+          <label id="explode-bar" for="explode-range">
+            分解
+            <input type="range" id="explode-range" min="0" max="100" step="1" value="0" aria-label="爆炸分解程度">
+            <output id="explode-val" for="explode-range">0%</output>
+          </label>
+        </div>
+        <div class="calibration" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="ruler" aria-hidden="true"></div>
+        <div class="axis" aria-hidden="true"><svg viewBox="0 0 78 80" id="axes"></svg></div>
+        <div class="caption">
+          <div class="mono"><i></i><span id="figure">WS—01</span><span id="english">DESERT OBSERVATORY</span></div>
+          <strong id="title">沙漠观测站</strong>
+        </div>
+        <div class="hint"><svg><use href="#drag"/></svg>拖动旋转 <span>/</span> 滚轮缩放</div>
+        <button id="idle" role="switch" aria-checked="true">自动旋转 <span></span></button>
+        <div class="status" id="status" role="status"><div class="loader"></div>正在加载 3D 实验室…</div>
+        <div id="toast" role="status"></div>
+        <noscript>请启用 JavaScript 以使用 3D 实验室。</noscript>
+      </section>
+    </div>
+    <footer id="architecture">
+      <h2><svg><use href="#agent"/></svg>Agent 架构<span>Agent Architecture</span></h2>
+      <p>解析关键词，锁定色板、材质与比例，再合成 3D 切片并评估风格一致性。<br>Parse intent, lock Style DNA, synthesize the 3D slice and check visual consistency.</p>
+      <aside>本地程序化演示 · Agent 流程与匹配度为模拟数据<br>Personal Concept Proposal · Non-Commercial</aside>
+    </footer>
+  </main>
+</body>
+</html>
