@@ -297,7 +297,9 @@ footer aside {margin-left:auto;text-align:right}
   .calibration {inset-block:112px 87px}
 }
 @media (max-width:820px) {
-  .details {padding-top:var(--pad)}
+  .stage {order:1;height:clamp(420px,104vw,560px)}
+  #generator {order:2}
+  .details {order:3;padding-top:var(--pad)}
   .details section:last-child {order:-1;margin-top:0;border:0;padding-top:0}
   .details section:first-child {border-top:1px solid var(--line);margin-top:17px}
   #materials {flex-wrap:wrap}
